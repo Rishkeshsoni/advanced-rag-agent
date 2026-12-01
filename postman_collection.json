@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Advanced RAG Agent API",
+    "_postman_id": "a7f1c8e4-4c91-4d3b-9b2a-1f8d3e4c5a6b",
+    "description": "Postman collection for Advanced RAG Agent with Context Compression & Semantic Memory.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "user_id",
+      "value": "usr_99"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Ingest Documents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"documents\": [\n    {\n      \"source\": \"custom_notes.md\",\n      \"content\": \"Hybrid retrieval combines dense semantic vectors with BM25 sparse lexical matching using Reciprocal Rank Fusion.\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/ingest",
+          "host": ["{{base_url}}"],
+          "path": ["api", "ingest"]
+        }
+      }
+    },
+    {
+      "name": "Chat - Session 1 (Store User Preference)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Hello! I work in Python and prefer brief, code-only responses.\",\n  \"user_id\": \"{{user_id}}\",\n  \"session_id\": \"session_1\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/chat",
+          "host": ["{{base_url}}"],
+          "path": ["api", "chat"]
+        }
+      }
+    },
+    {
+      "name": "Get User Memories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/users/{{user_id}}/memories",
+          "host": ["{{base_url}}"],
+          "path": ["api", "users", "{{user_id}}", "memories"]
+        }
+      }
+    },
+    {
+      "name": "Chat - Session 2 (Persona Adapted Query)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Write a quick merge sort routine.\",\n  \"user_id\": \"{{user_id}}\",\n  \"session_id\": \"session_2\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/chat",
+          "host": ["{{base_url}}"],
+          "path": ["api", "chat"]
+        }
+      }
+    }
+  ]
+}
