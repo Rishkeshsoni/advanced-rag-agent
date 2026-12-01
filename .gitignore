@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+
+# Local Data & Vector Stores
+data/qdrant_db/
+data/docstore/
+data/mem0_db/
+*.sqlite3
+*.db
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
