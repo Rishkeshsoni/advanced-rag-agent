@@ -2,7 +2,7 @@
 
 Production-grade **Advanced RAG Agent** featuring **Hybrid Dense + Sparse Search (RRF)**, **Parent-Document Retrieval**, **Cohere ReRank Context Compression**, **Mem0 Long-Term Semantic Memory**, and **FastAPI Latency Telemetry**.
 
-- **Repository**: [Insert URL]
+- **Repository**: https://github.com/Rishkeshsoni/advanced-rag-agent
 
 ## Architecture Overview
 
