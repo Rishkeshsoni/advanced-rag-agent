@@ -5,7 +5,10 @@ from __future__ import annotations
 import time
 from typing import Any, List, Optional, Sequence, Tuple
 
-from langchain.retrievers import ContextualCompressionRetriever
+try:
+    from langchain_classic.retrievers import ContextualCompressionRetriever
+except ImportError:
+    from langchain.retrievers import ContextualCompressionRetriever
 from langchain_cohere import CohereRerank
 from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
