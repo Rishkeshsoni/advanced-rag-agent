@@ -86,7 +86,9 @@ def _build_test_client(tmp_path: Path) -> TestClient:
         docstore_path=str(tmp_path / "docstore" / "parents.json"),
         mem0_storage_path=str(tmp_path / "mem0"),
     )
-    container = AppContainer(settings=settings)
+    container = object.__new__(AppContainer)
+    container.settings = settings
+    container.ingestor = None
     store = ParentDocumentStore(settings.docstore_path)
     store.mset([("p1", Document(page_content="Python merge sort reference.", metadata={"parent_id": "p1", "source": "algo.md"}))])
 
